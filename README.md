@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Project with Full Stack Setup
+
+This project includes:
+- **Next.js 15** with App Router
+- **TypeScript**
+- **Tailwind CSS**
+- **shadcn/ui** - UI component library
+- **Redux Toolkit** - State management
+- **React Query (@tanstack/react-query)** - Server state management
+- **Zod** - Schema validation
+- **React Hook Form** - Form handling
 
 ## Getting Started
 
-First, run the development server:
-
+Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run the development server:
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open [http://localhost:3000](http://localhost:3000) to see the app.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+nextjs-app/
+├── app/
+│   ├── layout.tsx          # Root layout with providers
+│   └── page.tsx            # Home page with examples
+├── components/
+│   ├── ui/                 # shadcn/ui components
+│   ├── counter-example.tsx # Redux example
+│   ├── todos-example.tsx   # React Query example
+│   └── example-form.tsx    # React Hook Form + Zod example
+├── lib/
+│   ├── features/
+│   │   └── counter/
+│   │       └── counterSlice.ts  # Redux slice
+│   ├── queries/
+│   │   └── useTodos.ts          # React Query hooks
+│   ├── schemas/
+│   │   └── userSchema.ts        # Zod schemas
+│   ├── store.ts                 # Redux store
+│   ├── hooks.ts                 # Typed Redux hooks
+│   ├── providers.tsx            # Client providers wrapper
+│   └── utils.ts                 # Utility functions
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Usage Examples
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Redux Toolkit
+```typescript
+import { useAppDispatch, useAppSelector } from '@/lib/hooks';
+import { increment } from '@/lib/features/counter/counterSlice';
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+const count = useAppSelector((state) => state.counter.value);
+const dispatch = useAppDispatch();
+dispatch(increment());
+```
 
-## Deploy on Vercel
+### React Query
+```typescript
+import { useTodos } from '@/lib/queries/useTodos';
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+const { data, isLoading, error } = useTodos();
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### React Hook Form + Zod
+```typescript
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { userSchema } from '@/lib/schemas/userSchema';
+
+const { register, handleSubmit, formState: { errors } } = useForm({
+  resolver: zodResolver(userSchema),
+});
+```
+
+### Adding shadcn/ui Components
+```bash
+npx shadcn@latest add button
+npx shadcn@latest add input
+npx shadcn@latest add card
+```
